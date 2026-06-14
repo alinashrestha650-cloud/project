@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alina Thapa Shrestha | Business Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1F3864;
+    --blue: #2E75B6;
+    --blue-light: #D6E4F0;
+    --accent: #C8A96E;
+    --white: #FFFFFF;
+    --off-white: #F8F9FC;
+    --text: #1A1A2E;
+    --text-mid: #444466;
+    --text-muted: #888899;
+    --border: #E2E8F0;
+    --card-shadow: 0 2px 20px rgba(31,56,100,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, #2a5298 60%, #1a3a6b 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { position: relative; max-width: 800px; }
+  .hero-badge {
+    display: inline-block; background: rgba(200,169,110,0.2); border: 1px solid rgba(200,169,110,0.5);
+    color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 2rem; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--white); line-height: 1.15; margin-bottom: 1rem;
+  }
+  .hero-sub {
+    font-size: 1.15rem; color: rgba(255,255,255,0.75);
+    margin-bottom: 0.75rem; font-weight: 400;
+  }
+  .hero-tagline {
+    font-size: 1rem; color: var(--accent); font-weight: 500; margin-bottom: 2.5rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--navy); border: none;
+    padding: 0.85rem 2rem; border-radius: 0.5rem; font-weight: 700;
+    font-size: 0.95rem; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,169,110,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 0.85rem 2rem; border-radius: 0.5rem; font-weight: 500;
+    font-size: 0.95rem; cursor: pointer; text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 3.5rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 2rem; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem); color: var(--navy);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-desc { font-size: 1.05rem; color: var(--text-muted); max-width: 600px; }
+
+  /* ── ABOUT ── */
+  .about-bg { background: var(--off-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .about-card {
+    background: var(--white); border-radius: 1rem; padding: 2rem;
+    border: 1px solid var(--border); box-shadow: var(--card-shadow);
+  }
+  .initials-circle {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.8rem;
+    color: white; margin-bottom: 1.25rem;
+  }
+  .about-name { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+  .about-role { font-size: 0.9rem; color: var(--blue); font-weight: 500; margin-bottom: 1rem; }
+  .info-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text-mid); margin-bottom: 0.5rem; }
+  .info-row svg { flex-shrink: 0; color: var(--blue); }
+  .about-tag {
+    display: inline-block; background: var(--blue-light); color: var(--navy);
+    font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.8rem;
+    border-radius: 2rem; margin: 0.25rem 0.2rem;
+  }
+  .about-text p { color: var(--text-mid); font-size: 1rem; margin-bottom: 1rem; }
+  .highlight-box {
+    background: linear-gradient(135deg, #EBF4FF, #F0F7FF);
+    border-left: 4px solid var(--blue); border-radius: 0 0.5rem 0.5rem 0;
+    padding: 1rem 1.25rem; margin-top: 1.5rem;
+    font-size: 0.95rem; color: var(--navy); font-style: italic;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 1.5rem; box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(31,56,100,0.12); }
+  .skill-icon {
+    width: 48px; height: 48px; border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; font-size: 1.4rem;
+  }
+  .skill-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    background: var(--off-white); color: var(--text-mid);
+    font-size: 0.78rem; font-weight: 500; padding: 0.3rem 0.7rem;
+    border-radius: 0.4rem; border: 1px solid var(--border);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-bg { background: var(--off-white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .project-card {
+    background: var(--white); border-radius: 1rem;
+    border: 1px solid var(--border); box-shadow: var(--card-shadow);
+    overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(31,56,100,0.14); }
+  .project-header {
+    padding: 1.75rem 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-type {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem;
+  }
+  .project-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .project-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+  .project-body { padding: 1.25rem 1.75rem 1.75rem; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .tool-badge {
+    background: var(--blue-light); color: var(--navy);
+    font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.65rem;
+    border-radius: 0.35rem;
+  }
+  .project-bullets { list-style: none; }
+  .project-bullets li {
+    font-size: 0.88rem; color: var(--text-mid); padding: 0.3rem 0;
+    padding-left: 1rem; position: relative;
+  }
+  .project-bullets li::before {
+    content: '▪'; position: absolute; left: 0; color: var(--blue); font-size: 0.7rem; top: 0.45rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline { margin-top: 3rem; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 22px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--blue), var(--blue-light));
+  }
+  .timeline-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+  .timeline-dot {
+    flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%;
+    background: var(--white); border: 3px solid var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; z-index: 1; box-shadow: 0 0 0 4px var(--blue-light);
+  }
+  .timeline-content {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 1.5rem; flex: 1;
+    box-shadow: var(--card-shadow);
+  }
+  .timeline-date { font-size: 0.78rem; color: var(--blue); font-weight: 600; margin-bottom: 0.3rem; }
+  .timeline-content h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+  .timeline-org { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.88rem; color: var(--text-mid); padding: 0.25rem 0;
+    padding-left: 1rem; position: relative;
+  }
+  .timeline-bullets li::before { content: '▪'; position: absolute; left: 0; color: var(--blue); font-size: 0.7rem; top: 0.4rem; }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-bg { background: var(--off-white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .cert-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 0.75rem; padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    box-shadow: var(--card-shadow); transition: transform 0.2s;
+  }
+  .cert-card:hover { transform: translateY(-2px); }
+  .cert-icon {
+    width: 42px; height: 42px; border-radius: 0.6rem; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .cert-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+  .cert-card p { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    background: linear-gradient(135deg, var(--navy), #2a5298);
+    border-radius: 1.5rem; padding: 4rem 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-inner h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--white); margin-bottom: 1rem; }
+  .contact-inner p { color: rgba(255,255,255,0.75); font-size: 1.05rem; margin-bottom: 2rem; }
+  .contact-grid { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    padding: 0.75rem 1.5rem; border-radius: 2rem; transition: all 0.2s;
+  }
+  .contact-item:hover { background: rgba(255,255,255,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.8rem; }
+    .contact-inner { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ATS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Open to Opportunities · OPT/CPT Eligible</div>
+    <h1>Alina Thapa Shrestha</h1>
+    <p class="hero-sub">Business Analyst &nbsp;·&nbsp; Data & Reporting Specialist &nbsp;·&nbsp; MBA – Business Analytics</p>
+    <p class="hero-tagline">Turning data into decisions. Turning insights into growth.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Master's Degrees</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Tools & Technologies</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">99.5%</div>
+        <div class="stat-label">Accuracy Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-bg" id="about">
+  <div class="container">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="initials-circle">AT</div>
+        <div class="about-name">Alina Thapa Shrestha</div>
+        <div class="about-role">Business Analyst · MBA Graduate</div>
+        <div class="info-row">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Saint Louis, MO · Remote Ready
+        </div>
+        <div class="info-row">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+          (314) 391-0341
+        </div>
+        <div class="info-row">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Alinashrestha650@gmail.com
+        </div>
+        <div style="margin-top: 1.25rem;">
+          <span class="about-tag">OPT/CPT Eligible</span>
+          <span class="about-tag">Open to Relocation</span>
+          <span class="about-tag">Next Gen Fellow 2026</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>I am an MBA graduate specializing in Business Analytics with over 7 years of progressive experience in financial operations, branch management, and data-driven reporting. My career began at Siddhartha Bank in Nepal, where I rose from Teller to Branch Manager — building deep expertise in creating management reports, analyzing operational data, and leading cross-functional teams.</p>
+        <p>I bring a unique combination of business acumen and technical proficiency. I have built interactive dashboards in <strong>Power BI and Tableau</strong> analyzing international student enrollment trends across the USA, and I am proficient in <strong>SQL, Python, R, Excel, and Oracle</strong> — tools I apply daily to turn raw data into clear, actionable insights for leadership and stakeholders.</p>
+        <p>I am currently completing the <strong>Next Gen Leader Women Fellowship 2026</strong> and hold a certification in <strong>Generative AI for Business Analytics (2026)</strong>, reflecting my commitment to staying ahead of industry trends.</p>
+        <div class="highlight-box">
+          "I don't just analyze data — I translate it into the strategic decisions that move businesses forward."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">What I Bring</div>
+    <h2 class="section-title">Skills & Tools</h2>
+    <p class="section-desc">A full-stack business analyst toolkit — from data wrangling to executive presentations.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#EBF4FF;">📊</div>
+        <h3>Business Intelligence & Visualization</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Dashboard Design</span>
+          <span class="skill-tag">Data Visualization</span>
+          <span class="skill-tag">KPI Reporting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#F0FFF4;">💻</div>
+        <h3>Programming & Databases</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">Oracle (Relational DB)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#FFFBEB;">📈</div>
+        <h3>Spreadsheets & Reporting</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Advanced Excel</span>
+          <span class="skill-tag">Pivot Tables</span>
+          <span class="skill-tag">V-Lookups</span>
+          <span class="skill-tag">Solver</span>
+          <span class="skill-tag">Google Sheets</span>
+          <span class="skill-tag">Charts</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#FFF5F5;">🔍</div>
+        <h3>Business Analysis</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Requirements Gathering</span>
+          <span class="skill-tag">Process Analysis</span>
+          <span class="skill-tag">SDLC</span>
+          <span class="skill-tag">Impact Analysis</span>
+          <span class="skill-tag">UAT</span>
+          <span class="skill-tag">Workflow Documentation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#F5F0FF;">🤝</div>
+        <h3>Stakeholder & Strategy</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Market Research</span>
+          <span class="skill-tag">Cross-functional Collaboration</span>
+          <span class="skill-tag">Strategic Planning</span>
+          <span class="skill-tag">Client Presentations</span>
+          <span class="skill-tag">Competitive Analysis</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:#F0FFF4;">🤖</div>
+        <h3>Emerging Technologies</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Generative AI for Business</span>
+          <span class="skill-tag">AI-driven Analytics</span>
+          <span class="skill-tag">Microsoft Office Suite</span>
+          <span class="skill-tag">Adobe Acrobat</span>
+          <span class="skill-tag">Google Workspace</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-bg" id="projects">
+  <div class="container">
+    <div class="section-label">My Work</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-desc">Real analytics work — from dashboard builds to strategic business analysis.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-type">Data Visualization · MBA Capstone</div>
+          <h3>International Student Enrollment Dashboard</h3>
+          <p>Interactive dashboards analyzing U.S. international student trends across institutions, states, and fields of study.</p>
+        </div>
+        <div class="project-body">
+          <div class="project-tools">
+            <span class="tool-badge">Power BI</span>
+            <span class="tool-badge">Tableau</span>
+            <span class="tool-badge">SQL</span>
+            <span class="tool-badge">Python</span>
+            <span class="tool-badge">Excel</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Built interactive dashboards segmented by country of origin, field of study, state, and enrollment year</li>
+            <li>Applied SQL and Python for data cleaning and transformation to ensure reporting accuracy</li>
+            <li>Presented insights and strategic recommendations to academic stakeholders</li>
+            <li>Delivered full documentation of data flows and visual requirements</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-type">Management Reporting · Banking</div>
+          <h3>Branch KPI & Operations Reporting System</h3>
+          <p>End-to-end management reporting system for a 8-person bank branch, tracking daily, weekly, and monthly performance metrics.</p>
+        </div>
+        <div class="project-body">
+          <div class="project-tools">
+            <span class="tool-badge">Advanced Excel</span>
+            <span class="tool-badge">Oracle DB</span>
+            <span class="tool-badge">Pivot Tables</span>
+            <span class="tool-badge">V-Lookups</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Designed Excel-based dashboards tracking operational KPIs, financial metrics, and branch performance</li>
+            <li>Automated daily, weekly, and monthly report generation distributed to senior leadership and clients</li>
+            <li>Reduced reporting errors through data validation protocols and documented workflows</li>
+            <li>Achieved Best Branch Performance Award for consistent reporting excellence</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-type">Process Analysis · MBA Coursework</div>
+          <h3>Business Process Analysis — Startup Context</h3>
+          <p>Comprehensive business-to-system analysis in simulated startup environments, producing strategic recommendations for leadership.</p>
+        </div>
+        <div class="project-body">
+          <div class="project-tools">
+            <span class="tool-badge">Power BI</span>
+            <span class="tool-badge">Python</span>
+            <span class="tool-badge">R</span>
+            <span class="tool-badge">Google Sheets</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Identified process improvement opportunities and documented requirements for leadership review</li>
+            <li>Built business reports and presentations summarizing operational data and strategic insights</li>
+            <li>Collaborated with cross-functional academic teams to model real-world startup decision-making</li>
+            <li>Delivered structured workflow documentation and actionable strategic recommendations</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">My Journey</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">📋</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Sep 2025 – Present</div>
+          <h3>Testing Assistant / Data & Administrative Coordinator</h3>
+          <div class="timeline-org">Reeg Academic Resource Center · Saint Louis, MO</div>
+          <ul class="timeline-bullets">
+            <li>Create, validate, and distribute daily and weekly operational reports to internal clients</li>
+            <li>Perform business-to-system analysis and implement process improvements for operational efficiency</li>
+            <li>Transform client needs into documented requirements and coordinate with cross-functional teams</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🏦</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Jul 2021 – Dec 2023</div>
+          <h3>Branch Manager</h3>
+          <div class="timeline-org">Siddhartha Bank · Kathmandu, Nepal</div>
+          <ul class="timeline-bullets">
+            <li>Built and delivered daily, weekly, and monthly management reports tracking KPIs and financial metrics</li>
+            <li>Performed business-to-system analysis and troubleshot complex reporting issues for clients and leadership</li>
+            <li>Managed team of 8, participated in cross-functional stakeholder meetings and requirement gathering sessions</li>
+            <li>Won Best Branch Performance Award and Employee of the Month</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🎓</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Mar 2023 – Nov 2023</div>
+          <h3>Lecturer – Business Management</h3>
+          <div class="timeline-org">Glovic College of Management · Kathmandu, Nepal</div>
+          <ul class="timeline-bullets">
+            <li>Supervised student research and data analysis projects; validated deliverables against requirements</li>
+            <li>Coordinated cross-functional communications and developed structured presentations for stakeholders</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">⚙️</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Aug 2016 – Jul 2021</div>
+          <h3>Operations Officer → Customer Service In-Charge → Teller</h3>
+          <div class="timeline-org">Siddhartha Bank · Kathmandu, Nepal</div>
+          <ul class="timeline-bullets">
+            <li>Analyzed financial and operational data with 99.5% accuracy, reducing transaction errors by 20%</li>
+            <li>Prepared daily reports, tracked business metrics, and documented process improvement recommendations</li>
+            <li>Supported budget tracking, strategic planning, and cross-departmental reporting</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-bg" id="certifications">
+  <div class="container">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Education & Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#EBF4FF; font-size:1.4rem;">🎓</div>
+        <div>
+          <h4>MBA – Business Analytics</h4>
+          <p>Webster University · May 2026</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#F0FFF4; font-size:1.4rem;">📜</div>
+        <div>
+          <h4>Master of Business Studies</h4>
+          <p>Chanakya Campus · Dec 2023</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#FFF9EC; font-size:1.4rem;">🤖</div>
+        <div>
+          <h4>Generative AI for Business Analytics</h4>
+          <p>Certification · 2026</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#EBF4FF; font-size:1.4rem;">📊</div>
+        <div>
+          <h4>Power BI & Data Visualization</h4>
+          <p>Professional Certification</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#F0FFF4; font-size:1.4rem;">📗</div>
+        <div>
+          <h4>Excel: Solver for Decision Making</h4>
+          <p>Professional Certification</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#F5F0FF; font-size:1.4rem;">🌟</div>
+        <div>
+          <h4>Next Gen Leader Women Fellowship</h4>
+          <p>Selected Fellow · 2026</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#FFF5F5; font-size:1.4rem;">🏛️</div>
+        <div>
+          <h4>Soft Skills Training</h4>
+          <p>London Chamber of Commerce & Industry</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="background:#FFFBEB; font-size:1.4rem;">🏦</div>
+        <div>
+          <h4>AML & CFT Compliance Training</h4>
+          <p>Banking Certification</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <h2>Let's Work Together</h2>
+      <p>I am actively seeking Business Analyst roles and internships. Open to remote, hybrid, and relocation opportunities. OPT/CPT eligible.</p>
+      <div class="contact-grid">
+        <a href="mailto:Alinashrestha650@gmail.com" class="contact-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Alinashrestha650@gmail.com
+        </a>
+        <a href="tel:3143910341" class="contact-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+          (314) 391-0341
+        </a>
+        <a href="#" class="contact-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn Profile
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Alina Thapa Shrestha · Business Analyst · Saint Louis, MO · Built with purpose 💼</p>
+</footer>
+
+</body>
+</html>
